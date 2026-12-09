@@ -203,12 +203,21 @@ export const SynapticScrollSpine: React.FC = () => {
     ];
     const generatedNodes: NodeData[] = [];
 
-    for (const sec of SECTIONS) {
+    const matchedSections = SECTIONS.map((sec) => {
       const secEl = document.getElementById(sec.id);
-      if (!secEl) continue;
-
+      if (!secEl) return null;
       const secRect = secEl.getBoundingClientRect();
-      const secTop = secRect.top - mainRect.top;
+      return {
+        sec,
+        secEl,
+        secRect,
+        secTop: secRect.top - mainRect.top,
+      };
+    })
+      .filter((item): item is NonNullable<typeof item> => item !== null)
+      .sort((a, b) => a.secTop - b.secTop);
+
+    for (const { sec, secEl, secRect, secTop } of matchedSections) {
 
       let headX: number;
       let headY: number;

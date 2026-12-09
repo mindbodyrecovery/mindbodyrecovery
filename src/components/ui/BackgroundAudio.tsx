@@ -3,14 +3,17 @@
 import React, { useRef, useState, useEffect, useCallback } from "react";
 import clsx from "clsx";
 
-export function BackgroundAudio() {
+interface BackgroundAudioProps {
+  defaultPlaying?: boolean;
+}
+
+export function BackgroundAudio({ defaultPlaying = true }: BackgroundAudioProps) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
-  // Default state is ON
-  const [isPlaying, setIsPlaying] = useState<boolean>(true);
+  const [isPlaying, setIsPlaying] = useState<boolean>(defaultPlaying);
 
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !defaultPlaying) return;
 
     // Pleasant soothing ambient volume level
     audio.volume = 0.26;
@@ -70,7 +73,7 @@ export function BackgroundAudio() {
     return () => {
       cleanupListeners();
     };
-  }, []);
+  }, [defaultPlaying]);
 
   const togglePlayback = useCallback(() => {
     const audio = audioRef.current;
@@ -99,9 +102,9 @@ export function BackgroundAudio() {
       <audio
         ref={audioRef}
         loop
-        autoPlay
+        autoPlay={defaultPlaying}
         playsInline
-        preload="auto"
+        preload={defaultPlaying ? "auto" : "none"}
         className="hidden"
         onPlay={() => setIsPlaying(true)}
         onPause={() => setIsPlaying(false)}

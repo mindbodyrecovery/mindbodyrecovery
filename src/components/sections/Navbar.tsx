@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { Calendar, Menu, X, Phone } from "lucide-react";
 import { clinicData } from "@/data/clinicData";
+import { trackMetaEvent } from "@/lib/tracking";
 import clsx from "clsx";
 
 interface NavbarProps {
@@ -72,6 +73,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenAssessment }) => {
         <div className="hidden lg:flex items-center space-x-4">
           <a
             href={`tel:${clinicData.phone}`}
+            onClick={() => trackMetaEvent("Contact", { content_name: "Navbar Phone Call", method: "phone" })}
             className="text-xs text-[#F6F1E4] hover:text-[#C79A45] flex items-center space-x-2 transition-all bg-[#12140D]/75 border border-[#F6F1E4]/20 backdrop-blur-md px-3.5 py-2 rounded-xl shadow-md font-medium drop-shadow-[0_1px_2px_rgba(0,0,0,0.9)]"
           >
             <Phone size={13} className="text-[#C79A45]" />

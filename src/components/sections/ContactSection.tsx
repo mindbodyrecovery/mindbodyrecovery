@@ -5,12 +5,25 @@ import { clinicData } from "@/data/clinicData";
 import { Phone, Mail, MapPin, Navigation } from "lucide-react";
 import { SlideIn, BlurReveal } from "@/components/ui/ScrollAnimations";
 import { CrmBookingWidget } from "@/components/ui/CrmBookingWidget";
+import { WhatsAppBookingFlow } from "@/components/ui/WhatsAppBookingFlow";
+import { trackMetaEvent } from "@/lib/tracking";
 
 interface ContactSectionProps {
   onOpenAssessment?: () => void;
+  source?: string;
+  concern?: string;
+  headline?: string;
+  subhead?: string;
+  bookingMode?: "crm" | "whatsapp";
 }
 
-export const ContactSection: React.FC<ContactSectionProps> = () => {
+export const ContactSection: React.FC<ContactSectionProps> = ({
+  source = "website_form",
+  concern,
+  headline = "Ready to begin?",
+  subhead = "Schedule your clinical assessment with Sameer's team at Shanta Ayurveda Hospital in Chennai.",
+  bookingMode = "crm",
+}) => {
   return (
     <section id="contact" className="relative border-b border-[#F6F1E4]/10 overflow-hidden">
       <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[600px]">
@@ -25,16 +38,37 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
             <div>
               <BlurReveal delay={0.08}>
                 <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#231F19] font-semibold tracking-tight mb-3 leading-[1.1]">
-                  Ready to begin?
+                  {headline}
                 </h2>
               </BlurReveal>
 
               <p className="text-sm sm:text-base text-[#231F19]/80 font-sans mb-6 leading-relaxed font-light">
-                Schedule your clinical assessment with Sameer&apos;s team at Shanta Ayurveda Hospital in Chennai.
+                {subhead}
               </p>
 
-              {/* Boldlabs CRM Appointment Booking Form Embed */}
-              <CrmBookingWidget source="website_form" className="py-2" />
+              {/* Booking Form: WhatsApp Qualification Flow (Ad Landing) or Boldlabs CRM */}
+              {bookingMode === "whatsapp" ? (
+                <div className="py-2">
+                  <WhatsAppBookingFlow
+                    variant="light"
+                    initialTherapy={concern}
+                    source={source}
+                  />
+                </div>
+              ) : (
+                <CrmBookingWidget
+                  source={source}
+                  concern={concern}
+                  loading={source === "website_form" ? "lazy" : "eager"}
+                  className="py-2"
+                />
+              )}
+              <p className="text-[11px] text-[#231F19]/55 font-sans text-center mt-1">
+                Private &amp; confidential scheduling &middot;{" "}
+                <a href="/privacy" className="underline hover:text-[#8C5B41] transition-colors">
+                  Privacy Policy
+                </a>
+              </p>
             </div>
 
             <div className="pt-6 border-t border-[#231F19]/15 flex items-center justify-between text-xs text-[#231F19]/70 mt-6">
@@ -92,6 +126,7 @@ export const ContactSection: React.FC<ContactSectionProps> = () => {
                     </span>
                     <a
                       href={`tel:${clinicData.phone}`}
+                      onClick={() => trackMetaEvent("Contact", { content_name: "Contact Phone Call", method: "phone" })}
                       className="font-display text-xl text-[#F6F1E4] hover:text-[#C79A45] transition-colors"
                     >
                       {clinicData.phoneDisplay}

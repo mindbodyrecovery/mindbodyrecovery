@@ -1,20 +1,36 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { CrmBookingWidget } from "@/components/ui/CrmBookingWidget";
+import { WhatsAppBookingFlow } from "@/components/ui/WhatsAppBookingFlow";
+import { trackMetaEvent } from "@/lib/tracking";
 
 interface AssessmentModalProps {
   isOpen: boolean;
   onClose: () => void;
   initialConcern?: string;
+  source?: string;
+  bookingMode?: "crm" | "whatsapp";
 }
 
 export const AssessmentModal: React.FC<AssessmentModalProps> = ({
   isOpen,
   onClose,
+  initialConcern = "",
+  source = "website_modal",
+  bookingMode = "crm",
 }) => {
+  useEffect(() => {
+    if (isOpen) {
+      trackMetaEvent("InitiateCheckout", {
+        content_name: initialConcern || "Clinical Assessment Booking",
+        source,
+      });
+    }
+  }, [isOpen, initialConcern, source]);
+
   if (!isOpen) return null;
 
   return (
@@ -55,12 +71,34 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
               Book Your Appointment
             </h3>
             <p className="text-xs sm:text-sm text-[#F6F1E4]/70 font-sans mt-1">
-              Select your preferred date, time, and service at Shanta Ayurveda Hospital, Chennai.
+              {bookingMode === "whatsapp"
+                ? "Answer 3 quick questions, pick your date & time, and confirm on WhatsApp."
+                : "Select your preferred date, time, and service at Shanta Ayurveda Hospital, Chennai."}
             </p>
+            {initialConcern && (
+              <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C79A45]/15 border border-[#C79A45]/35 text-[11px] font-sans text-[#D4A752]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C79A45]" />
+                <span>Selected Focus: {initialConcern}</span>
+              </div>
+            )}
           </div>
 
-          {/* Boldlabs CRM Appointment Booking Form Embed */}
-          <CrmBookingWidget source="website_modal" className="rounded-xl overflow-hidden" />
+          {/* Booking Form: WhatsApp Qualification Flow or Boldlabs CRM */}
+          {bookingMode === "whatsapp" ? (
+            <WhatsAppBookingFlow
+              variant="dark"
+              initialTherapy={initialConcern}
+              source={source}
+            />
+          ) : (
+            <CrmBookingWidget
+              source={source}
+              concern={initialConcern}
+              instanceId="crm-booking-widget-modal"
+              loading="eager"
+              className="rounded-xl overflow-hidden"
+            />
+          )}
         </motion.div>
       </div>
     </AnimatePresence>

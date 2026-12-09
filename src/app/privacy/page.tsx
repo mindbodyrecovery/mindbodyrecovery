@@ -141,10 +141,13 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="font-display text-xl sm:text-2xl text-[#F6F1E4] font-semibold flex items-center gap-2">
               <span className="text-xs font-mono text-[#C79A45]">05.</span>
-              <span>Cookies &amp; Tracking Technologies</span>
+              <span>Cookies, Analytics &amp; Advertising Measurement</span>
             </h2>
             <p>
-              Our website uses minimal, privacy-preserving technical cookies strictly necessary for core functionality (such as remembering audio player preferences and modal states). We do not deploy invasive cross-site advertising trackers.
+              Our website uses essential technical cookies to support core UI features (such as audio preferences and booking modal state) as well as privacy-conscious conversion measurement tools — including Meta Pixel and campaign attribution parameters (UTM tags) — to understand which wellness announcements helped you find our clinic and measure appointment scheduling performance.
+            </p>
+            <p className="text-[#F6F1E4]/70">
+              We never sell personal health details to data brokers. You may block or clear cookies anytime via your browser settings or manage personalized ad preferences directly through your Meta/Google account settings.
             </p>
           </section>
 

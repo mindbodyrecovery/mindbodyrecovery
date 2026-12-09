@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Manrope, Plus_Jakarta_Sans, Caveat } from "next/font/google";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 import "./globals.css";
 
 const manrope = Manrope({
@@ -109,6 +110,9 @@ export default function RootLayout({
       <head>
         <meta name="google-site-verification" content="E061eSpRcksmqMxoBE0o7ws5shL7Jk9-evUJcZkHDBk" />
         <link rel="canonical" href="https://mindbodyrecovery.in" />
+        <link rel="preconnect" href="https://crm.goboldlabs.com" crossOrigin="anonymous" />
+        <link rel="dns-prefetch" href="https://crm.goboldlabs.com" />
+        <link rel="preconnect" href="https://connect.facebook.net" crossOrigin="anonymous" />
         <link
           rel="preload"
           as="image"
@@ -175,6 +179,7 @@ export default function RootLayout({
         />
       </head>
       <body className="bg-ink-950 text-parchment-50 min-h-screen antialiased selection:bg-gold-500/30 selection:text-parchment-50 font-sans">
+        <MetaPixel />
         {children}
       </body>
     </html>

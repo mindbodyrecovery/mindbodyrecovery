@@ -1,19 +1,52 @@
 "use client";
 
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
+import { buildAttributedUrl, trackMetaEvent } from "@/lib/tracking";
+
+const CRM_BASE_URL = "https://crm.goboldlabs.com/mindbodyrecovery/book";
 
 interface CrmBookingWidgetProps {
   source?: string;
+  concern?: string;
+  instanceId?: string;
+  loading?: "lazy" | "eager";
   className?: string;
 }
 
 export const CrmBookingWidget: React.FC<CrmBookingWidgetProps> = ({
   source = "website_form",
+  concern,
+  instanceId = "crm-booking-widget",
+  loading = "lazy",
   className = "",
 }) => {
   const iframeRef = useRef<HTMLIFrameElement>(null);
+  const trackedBookingRef = useRef(false);
 
-  // Listen for postMessage height resize events from the CRM iframe
+  const initialBaseUrl = (() => {
+    const params = new URLSearchParams({
+      mode: "steps",
+      source,
+      hide_header: "true",
+    });
+    if (concern) params.set("concern", concern);
+    return `${CRM_BASE_URL}?${params.toString()}`;
+  })();
+
+  const [iframeSrc, setIframeSrc] = useState<string>(initialBaseUrl);
+
+  // Forward UTM / fbclid / gclid attribution into Boldlabs CRM
+  useEffect(() => {
+    const attributed = buildAttributedUrl(CRM_BASE_URL, {
+      mode: "steps",
+      source,
+      hide_header: "true",
+      concern,
+    });
+    setIframeSrc((prev) => (prev === attributed ? prev : attributed));
+  }, [source, concern]);
+
+  // Listen for CRM auto-fit resize and booking completion events
   useEffect(() => {
     const handleMessage = (e: MessageEvent) => {
       let data = e.data;
@@ -24,27 +57,47 @@ export const CrmBookingWidget: React.FC<CrmBookingWidgetProps> = ({
           // not JSON
         }
       }
-      if (data && data.type === "CRM_FRAME_RESIZE") {
-        if (iframeRef.current && data.height) {
+      if (!data || typeof data !== "object") return;
+
+      if (data.type === "CRM_FRAME_RESIZE" && data.height) {
+        if (iframeRef.current) {
           iframeRef.current.style.height = `${data.height}px`;
         }
-        const f = document.getElementById("crm-booking-widget");
-        if (f && data.height) {
+        const f = document.getElementById(instanceId);
+        if (f) {
           f.style.height = `${data.height}px`;
         }
+        return;
+      }
+
+      // Forward booking completion events from CRM to Meta Pixel / dataLayer once
+      const eventType = String(data.type || data.event || "");
+      if (
+        !trackedBookingRef.current &&
+        /booking_complete|appointment_booked|form_submit|schedule|crm_booking/i.test(eventType)
+      ) {
+        trackedBookingRef.current = true;
+        trackMetaEvent("Schedule", {
+          content_name: concern || "Integrative Assessment",
+          source,
+        });
+        trackMetaEvent("Lead", {
+          content_name: concern || "Integrative Assessment",
+          source,
+        });
       }
     };
 
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, []);
+  }, [instanceId, source, concern]);
 
   return (
     <div className={`w-full flex justify-center ${className}`}>
       <iframe
         ref={iframeRef}
-        id="crm-booking-widget"
-        src={`https://crm.goboldlabs.com/mindbodyrecovery/book?mode=steps&source=${source}&hide_header=true`}
+        id={instanceId}
+        src={iframeSrc}
         width="100%"
         height="380"
         frameBorder="0"
@@ -56,7 +109,7 @@ export const CrmBookingWidget: React.FC<CrmBookingWidgetProps> = ({
           transition: "height 0.25s ease",
         }}
         title="Book Appointment"
-        loading="lazy"
+        loading={loading}
       />
     </div>
   );

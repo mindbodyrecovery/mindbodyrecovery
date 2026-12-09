@@ -1,19 +1,42 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
+import { getPersistedAdParams, trackMetaEvent } from "@/lib/tracking";
 
 interface FloatingWhatsAppProps {
   phoneNumber?: string;
   defaultMessage?: string;
+  sourceTag?: string;
   className?: string;
 }
 
 export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({
   phoneNumber = "916374367559",
   defaultMessage = "Hello! I came from the website and would like to know more about treatments and assessments.",
+  sourceTag,
   className = "",
 }) => {
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(defaultMessage)}`;
+  const [messageText, setMessageText] = useState(defaultMessage);
+
+  useEffect(() => {
+    const adParams = getPersistedAdParams();
+    const campaign = adParams.utm_campaign || adParams.utm_source || sourceTag;
+    if (campaign) {
+      setMessageText(`${defaultMessage} [Ref: ${campaign}]`);
+    } else {
+      setMessageText(defaultMessage);
+    }
+  }, [defaultMessage, sourceTag]);
+
+  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(messageText)}`;
+
+  const handleClick = () => {
+    trackMetaEvent("Contact", {
+      content_name: "WhatsApp Quick Action",
+      method: "whatsapp",
+      page_source: sourceTag || "homepage",
+    });
+  };
 
   return (
     <aside
@@ -24,6 +47,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({
         href={whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
+        onClick={handleClick}
         aria-label="Chat with us on WhatsApp (Opens in new tab)"
         title="Chat with our team on WhatsApp"
         className="group relative flex items-center gap-2 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] active:scale-95 text-white font-sans transition-all duration-300 shadow-[0_4px_18px_rgba(37,211,102,0.38)] hover:shadow-[0_6px_24px_rgba(37,211,102,0.55)] border border-white/25 backdrop-blur-sm"

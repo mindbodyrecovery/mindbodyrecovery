@@ -21,7 +21,7 @@ interface PhotoPolaroidProps {
   clipPosition?: "top-left" | "top-right" | "top-center";
 }
 
-const PhotoPolaroid: React.FC<PhotoPolaroidProps> = ({
+export const PhotoPolaroid: React.FC<PhotoPolaroidProps> = ({
   src,
   alt,
   caption,
@@ -91,7 +91,7 @@ interface ReviewNoteProps {
   clipPosition?: "top-left" | "top-right";
 }
 
-const ReviewNote: React.FC<ReviewNoteProps> = ({
+export const ReviewNote: React.FC<ReviewNoteProps> = ({
   quote,
   author,
   location,
@@ -168,7 +168,7 @@ const ReviewNote: React.FC<ReviewNoteProps> = ({
   );
 };
 
-const YouTubeFacade: React.FC = () => {
+export const YouTubeFacade: React.FC = () => {
   const [isPlaying, setIsPlaying] = useState(false);
 
   if (isPlaying) {
@@ -239,6 +239,17 @@ const YouTubeFacade: React.FC = () => {
     </div>
   );
 };
+
+export const ClinicalDisclaimer: React.FC<{ className?: string }> = ({ className = "" }) => (
+  <FadeUp delay={0.2} className={`mt-12 sm:mt-16 max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl bg-white/90 border border-[#E5E7EB] text-center space-y-1.5 shadow-sm ${className}`}>
+    <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#8C5B41]">
+      Clinical Wellness Disclaimer
+    </p>
+    <p className="text-[10.5px] sm:text-[11.5px] text-[#5A6351] font-sans leading-relaxed">
+      Testimonials and patient reflections represent individual journeys; outcomes vary according to personal physiology, health history, and adherence. Mind Body Recovery provides complementary integrative therapies (acupuncture, cupping, reflexology, and Ayurvedic bodywork) to support natural vitality and bodily relaxation alongside conventional healthcare. These modalities do not replace medical diagnosis, prescription medications, or physician care. Always consult your medical doctor regarding medical conditions or medication alterations.
+    </p>
+  </FadeUp>
+);
 
 export const RealStories: React.FC = () => {
   return (
@@ -601,14 +612,7 @@ export const RealStories: React.FC = () => {
         </div>
 
         {/* Clinical Wellness & Health Outcomes Disclaimer */}
-        <FadeUp delay={0.2} className="mt-12 sm:mt-16 max-w-4xl mx-auto p-4 sm:p-5 rounded-2xl bg-white/90 border border-[#E5E7EB] text-center space-y-1.5 shadow-sm">
-          <p className="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-[#8C5B41]">
-            Clinical Wellness Disclaimer
-          </p>
-          <p className="text-[10.5px] sm:text-[11.5px] text-[#5A6351] font-sans leading-relaxed">
-            Testimonials and patient reflections represent individual journeys; outcomes vary according to personal physiology, health history, and adherence. Mind Body Recovery provides complementary integrative therapies (acupuncture, cupping, reflexology, and Ayurvedic bodywork) to support natural vitality and bodily relaxation alongside conventional healthcare. These modalities do not replace medical diagnosis, prescription medications, or physician care. Always consult your medical doctor regarding medical conditions or medication alterations.
-          </p>
-        </FadeUp>
+        <ClinicalDisclaimer />
 
       </div>
     </section>
