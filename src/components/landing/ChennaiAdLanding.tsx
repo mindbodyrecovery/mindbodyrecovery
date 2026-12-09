@@ -1195,7 +1195,7 @@ export const ChennaiAdLanding: React.FC = () => {
         source="meta_ad_chennai"
         concern={activeTherapy.title}
         headline="Reserve Your Session"
-        subhead="Answer 3 quick questions, pick your preferred date & time, and confirm directly with Mind Body Recovery on WhatsApp."
+        subhead="Pick your therapy, date & time below — takes 10 seconds and sends straight to Mind Body Recovery on WhatsApp."
       />
 
       {/* ─── MINIMAL COMPLIANT AD FOOTER (Retains Privacy/Terms without off-funnel nav links) ─── */}
