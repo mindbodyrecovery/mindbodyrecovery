@@ -73,7 +73,7 @@ export const AssessmentModal: React.FC<AssessmentModalProps> = ({
             <p className="text-xs sm:text-sm text-[#F6F1E4]/70 font-sans mt-1">
               {bookingMode === "whatsapp"
                 ? "Answer 3 quick questions, pick your date & time, and confirm on WhatsApp."
-                : "Select your preferred date, time, and service at Shanta Ayurveda Hospital, Chennai."}
+                : "Select your preferred date, time, and service at Mind Body Recovery, Chennai."}
             </p>
             {initialConcern && (
               <div className="mt-2.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#C79A45]/15 border border-[#C79A45]/35 text-[11px] font-sans text-[#D4A752]">

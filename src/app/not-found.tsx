@@ -66,7 +66,7 @@ export default function NotFound() {
 
       {/* Footer */}
       <footer className="border-t border-[#F6F1E4]/10 py-6 text-center text-xs text-[#F6F1E4]/50">
-        <p>&copy; 2026 Mind Body Recovery &middot; Shanta Ayurveda Hospital, T. Nagar, Chennai</p>
+        <p>&copy; 2026 Mind Body Recovery &middot; T. Nagar, Chennai</p>
       </footer>
     </div>
   );

@@ -464,7 +464,7 @@ export const ChennaiAdLanding: React.FC = () => {
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C79A45]" />
                 </span>
                 <span className="text-[11px] uppercase tracking-widest text-[#D4A752] font-medium font-sans">
-                  Shanta Ayurveda Hospital &middot; T. Nagar, Chennai
+                  Mind Body Recovery &middot; T. Nagar, Chennai
                 </span>
               </div>
 
@@ -474,7 +474,8 @@ export const ChennaiAdLanding: React.FC = () => {
 
               <p className="hero-subtitle font-sans text-base sm:text-lg text-[#F6F1E4]/85 max-w-xl leading-relaxed font-light">
                 Release deep muscular stiffness, calm mental overload, and restore natural rest with
-                hands-on Foot Reflexology, Shirodhara, and warm herbal Podikizhi guided by Sameer.
+                hands-on Foot Reflexology, Shirodhara, and warm herbal Podikizhi guided by Sameer
+                at Mind Body Recovery.
               </p>
 
               {/* Micro Proof Strip */}
@@ -534,7 +535,7 @@ export const ChennaiAdLanding: React.FC = () => {
 
               <div className="flex items-center gap-2 text-xs text-[#F6F1E4]/65 font-sans pt-1">
                 <MapPin size={13} className="text-[#C79A45] shrink-0" />
-                <span>23A, N Boag Rd, Drivers Colony, T. Nagar, Chennai</span>
+                <span>Mind Body Recovery &middot; 23A, N Boag Rd, Drivers Colony, T. Nagar, Chennai</span>
               </div>
             </div>
 
@@ -561,7 +562,7 @@ export const ChennaiAdLanding: React.FC = () => {
                     <div className="absolute inset-0 bg-gradient-to-t from-[#12140D]/75 via-transparent to-transparent pointer-events-none" />
                     <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2">
                       <span className="px-3 py-1 rounded-full bg-[#12140D]/90 backdrop-blur-md border border-[#C79A45]/40 text-[11px] text-[#F6F1E4] font-sans">
-                        Targeted Zonal Reflexology &amp; Herbal Care
+                        Mind Body Recovery &middot; Zonal Reflexology &amp; Herbal Care
                       </span>
                     </div>
                   </div>
@@ -605,7 +606,7 @@ export const ChennaiAdLanding: React.FC = () => {
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#C79A45]/10 border border-[#C79A45]/30 mb-3">
               <span className="w-2 h-2 rounded-full bg-[#C79A45] animate-pulse" />
               <span className="text-[10.5px] uppercase tracking-widest text-[#8C5B41] font-medium font-sans">
-                Hands-On Therapies in Chennai
+                Mind Body Recovery &middot; Hands-On Therapies in Chennai
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#231F19] font-semibold tracking-tight mb-4 leading-[1.1]">
@@ -782,7 +783,7 @@ export const ChennaiAdLanding: React.FC = () => {
 
               <FadeUp delay={0.12}>
                 <p className="text-sm sm:text-base text-[#F6F1E4]/85 font-sans leading-relaxed max-w-sm">
-                  Every visit at Shanta Ayurveda Hospital begins with listening — understanding
+                  Every visit at Mind Body Recovery begins with listening — understanding
                   your daily habits, tension patterns, and constitution before hands-on care begins.
                 </p>
               </FadeUp>
@@ -1035,7 +1036,7 @@ export const ChennaiAdLanding: React.FC = () => {
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-[#C79A45]/10 border border-[#C79A45]/30 mb-2.5">
               <span className="w-2 h-2 rounded-full bg-[#C79A45] animate-pulse" />
               <span className="text-[10.5px] uppercase tracking-widest text-[#8C5B41] font-medium font-sans">
-                Verified Client Reflections
+                Mind Body Recovery &middot; Verified Client Reflections
               </span>
             </div>
             <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-[#231F19] font-semibold tracking-tight leading-[1.12]">
@@ -1162,10 +1163,11 @@ export const ChennaiAdLanding: React.FC = () => {
               </p>
               <div className="space-y-1 pt-2 border-t border-[#E5E7EB]">
                 <p className="text-xs uppercase tracking-wider font-semibold text-[#8C5B41]">
-                  {clinicData.doctor.credentials}
+                  Founder, Mind Body Recovery &middot; {clinicData.doctor.credentials}
                 </p>
                 <p className="text-xs text-[#5A6351] font-sans leading-relaxed">
-                  {clinicData.doctor.facilityContext}
+                  Mind Body Recovery clinical practice &amp; retreats &middot; 23A, N Boag Rd,
+                  Drivers Colony, T. Nagar, Chennai.
                 </p>
               </div>
               <div className="pt-2">
@@ -1193,7 +1195,7 @@ export const ChennaiAdLanding: React.FC = () => {
         source="meta_ad_chennai"
         concern={activeTherapy.title}
         headline="Reserve Your Session"
-        subhead="Answer 3 quick questions, pick your preferred date & time, and confirm directly with our team on WhatsApp."
+        subhead="Answer 3 quick questions, pick your preferred date & time, and confirm directly with Mind Body Recovery on WhatsApp."
       />
 
       {/* ─── MINIMAL COMPLIANT AD FOOTER (Retains Privacy/Terms without off-funnel nav links) ─── */}
@@ -1209,7 +1211,7 @@ export const ChennaiAdLanding: React.FC = () => {
               className="h-9 w-auto object-contain"
             />
             <span className="text-[#F6F1E4]/55">
-              &copy; 2026 Mind Body Recovery &middot; Shanta Ayurveda Hospital, T. Nagar, Chennai
+              &copy; 2026 Mind Body Recovery &middot; T. Nagar, Chennai
             </span>
           </div>
 

@@ -296,7 +296,7 @@ export const clinicData = {
     role: "Mind-Body Recovery Specialist",
     title: "Founder & Lead Integrative Practitioner",
     credentials: "Integrative Bodywork Specialist & Somatic Recovery Mentor",
-    facilityContext: "Clinical practice & residential retreats hosted at Shanta Ayurveda Hospital, T. Nagar, Chennai.",
+    facilityContext: "Mind Body Recovery clinical practice & residential retreats at T. Nagar, Chennai (inside Shanta Ayurveda Hospital, 23A, N Boag Rd).",
     portraitBanner: "/assets/doctor/sameer-banner@2x.webp",
     portrait: "/assets/doctor/drsameer.webp",
     headline: "Meet the Founder",
@@ -323,7 +323,7 @@ export const clinicData = {
         id: "media-2",
         type: "photo",
         thumbnail: "/assets/rebuild/peaceful-stay.webp",
-        caption: "Residential sanctuary & retreat environment at Shanta Ayurveda Hospital",
+        caption: "Residential sanctuary & retreat environment at Mind Body Recovery, Chennai",
       },
       {
         id: "media-3",

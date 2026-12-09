@@ -24,7 +24,7 @@ export const Footer: React.FC = () => {
             </a>
 
             <p className="text-xs sm:text-sm text-[#F6F1E4]/70 font-sans leading-relaxed max-w-sm">
-              An integrative sanctuary combining therapeutic bodywork, somatic inquiry, and immersive recovery retreats at Shanta Ayurveda Hospital, Chennai.
+              Mind Body Recovery is an integrative wellness sanctuary combining therapeutic bodywork, somatic inquiry, and immersive recovery retreats in T. Nagar, Chennai.
             </p>
 
             <div className="flex items-center space-x-4 pt-2">
@@ -128,7 +128,7 @@ export const Footer: React.FC = () => {
         {/* Bottom Bar with Single Unified Year 2026 */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F6F1E4]/50">
           <p>
-            &copy; 2026 Mind Body Recovery. All Rights Reserved. &middot; Shanta Ayurveda Hospital, T. Nagar, Chennai
+            &copy; 2026 Mind Body Recovery. All Rights Reserved. &middot; T. Nagar, Chennai
           </p>
 
           <div className="flex items-center space-x-6">

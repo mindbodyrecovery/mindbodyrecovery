@@ -192,7 +192,7 @@ export const WhatsAppBookingFlow: React.FC<WhatsAppBookingFlowProps> = ({
 
   const whatsappUrl = useMemo(() => {
     const lines = [
-      "Hello Mind Body Recovery! I would like to book a session at Shanta Ayurveda Hospital, T. Nagar, Chennai.",
+      "Hello Mind Body Recovery! I would like to book a session at Mind Body Recovery, T. Nagar, Chennai.",
       "",
       `1. Therapy: ${selectedService}`,
       `2. Primary Concern: ${selectedConcern}`,

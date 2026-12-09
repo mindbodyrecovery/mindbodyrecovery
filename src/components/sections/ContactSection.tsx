@@ -21,7 +21,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
   source = "website_form",
   concern,
   headline = "Ready to begin?",
-  subhead = "Schedule your clinical assessment with Sameer's team at Shanta Ayurveda Hospital in Chennai.",
+  subhead = "Schedule your clinical assessment with Sameer's team at Mind Body Recovery in Chennai.",
   bookingMode = "crm",
 }) => {
   return (
@@ -72,7 +72,7 @@ export const ContactSection: React.FC<ContactSectionProps> = ({
             </div>
 
             <div className="pt-6 border-t border-[#231F19]/15 flex items-center justify-between text-xs text-[#231F19]/70 mt-6">
-              <span>Shanta Ayurveda Hospital &middot; T. Nagar, Chennai</span>
+              <span>Mind Body Recovery &middot; T. Nagar, Chennai</span>
             </div>
           </SlideIn>
         </div>
