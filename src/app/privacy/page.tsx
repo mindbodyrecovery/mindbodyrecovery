@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, Shield, Lock, Eye, FileText, CheckCircle2 } from "lucide-react";
+import { AgencyCredit } from "@/components/ui/AgencyCredit";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Mind Body Recovery",
@@ -189,7 +190,13 @@ export default function PrivacyPolicyPage() {
 
       {/* Footer */}
       <footer className="border-t border-[#F6F1E4]/10 py-8 text-center text-xs text-[#F6F1E4]/50">
-        <p>&copy; 2026 Mind Body Recovery. All Rights Reserved. &middot; <Link href="/terms" className="hover:text-[#C79A45] underline">Terms &amp; Conditions</Link></p>
+        <p>
+          &copy; 2026 Mind Body Recovery. All Rights Reserved. &middot;{" "}
+          <Link href="/terms" className="hover:text-[#C79A45] underline">
+            Terms &amp; Conditions
+          </Link>{" "}
+          &middot; <AgencyCredit />
+        </p>
       </footer>
     </div>
   );

@@ -2,6 +2,7 @@
 
 import React from "react";
 import { clinicData } from "@/data/clinicData";
+import { AgencyCredit } from "@/components/ui/AgencyCredit";
 import { Instagram, Facebook, Youtube } from "lucide-react";
 
 export const Footer: React.FC = () => {
@@ -127,9 +128,13 @@ export const Footer: React.FC = () => {
 
         {/* Bottom Bar with Single Unified Year 2026 */}
         <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F6F1E4]/50">
-          <p>
-            &copy; 2026 Mind Body Recovery. All Rights Reserved. &middot; T. Nagar, Chennai
-          </p>
+          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
+            <p>
+              &copy; 2026 Mind Body Recovery. All Rights Reserved. &middot; T. Nagar, Chennai
+            </p>
+            <span className="hidden sm:inline">&middot;</span>
+            <AgencyCredit />
+          </div>
 
           <div className="flex items-center space-x-6">
             <a href="/privacy" className="hover:text-[#C79A45] transition-colors">

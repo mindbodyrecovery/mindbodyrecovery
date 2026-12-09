@@ -42,6 +42,7 @@ import {
 } from "@/components/sections/RealStories";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { FloatingWhatsApp } from "@/components/ui/FloatingWhatsApp";
+import { AgencyCredit } from "@/components/ui/AgencyCredit";
 import { trackMetaEvent } from "@/lib/tracking";
 
 const SynapticScrollSpine = dynamic(
@@ -1215,7 +1216,7 @@ export const ChennaiAdLanding: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center space-x-6 text-[#F6F1E4]/70">
+          <div className="flex items-center flex-wrap justify-center sm:justify-end gap-x-5 gap-y-2 text-[#F6F1E4]/70">
             <Link href="/privacy" className="hover:text-[#C79A45] transition-colors">
               Privacy Policy
             </Link>
@@ -1223,6 +1224,8 @@ export const ChennaiAdLanding: React.FC = () => {
             <Link href="/terms" className="hover:text-[#C79A45] transition-colors">
               Terms &amp; Conditions
             </Link>
+            <span className="hidden sm:inline">&middot;</span>
+            <AgencyCredit className="text-[#F6F1E4]/60" />
           </div>
         </div>
       </footer>
