@@ -126,17 +126,15 @@ export const Footer: React.FC = () => {
           </div>
         </div>
 
-        {/* Bottom Bar with Single Unified Year 2026 */}
-        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#F6F1E4]/50">
-          <div className="flex flex-col sm:flex-row items-center gap-2 sm:gap-3 text-center sm:text-left">
-            <p>
-              &copy; 2026 Mind Body Recovery. All Rights Reserved. &middot; T. Nagar, Chennai
-            </p>
-            <span className="hidden sm:inline">&middot;</span>
-            <AgencyCredit />
-          </div>
+        {/* Bottom Bar with Single Unified Year 2026 & Centered Agency Credit */}
+        <div className="pt-8 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-4 text-xs text-[#F6F1E4]/50 text-center">
+          <p className="lg:text-left">
+            &copy; 2026 Mind Body Recovery. All Rights Reserved. &middot; T. Nagar, Chennai
+          </p>
 
-          <div className="flex items-center space-x-6">
+          <AgencyCredit className="whitespace-nowrap text-[#F6F1E4]/65" />
+
+          <div className="flex items-center justify-center lg:justify-end space-x-6">
             <a href="/privacy" className="hover:text-[#C79A45] transition-colors">
               Privacy Policy
             </a>

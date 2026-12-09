@@ -1200,9 +1200,9 @@ export const ChennaiAdLanding: React.FC = () => {
       />
 
       {/* ─── MINIMAL COMPLIANT AD FOOTER (Retains Privacy/Terms without off-funnel nav links) ─── */}
-      <footer className="bg-[#12140D] text-[#F6F1E4]/75 border-t border-[#F6F1E4]/15 pt-10 pb-28 sm:pb-12 relative z-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <div className="flex items-center gap-3">
+      <footer className="bg-[#12140D] text-[#F6F1E4]/75 border-t border-[#F6F1E4]/15 pt-10 pb-28 sm:pb-24 relative z-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[1fr_auto_1fr] items-center gap-5 text-xs text-center">
+          <div className="flex items-center justify-center lg:justify-start gap-3">
             <img
               src="/assets/brand/logo-trimmed.webp"
               alt="Mind Body Recovery"
@@ -1216,7 +1216,9 @@ export const ChennaiAdLanding: React.FC = () => {
             </span>
           </div>
 
-          <div className="flex items-center flex-wrap justify-center sm:justify-end gap-x-5 gap-y-2 text-[#F6F1E4]/70">
+          <AgencyCredit className="whitespace-nowrap text-[#F6F1E4]/70" />
+
+          <div className="flex items-center justify-center lg:justify-end gap-x-5 text-[#F6F1E4]/70">
             <Link href="/privacy" className="hover:text-[#C79A45] transition-colors">
               Privacy Policy
             </Link>
@@ -1224,8 +1226,6 @@ export const ChennaiAdLanding: React.FC = () => {
             <Link href="/terms" className="hover:text-[#C79A45] transition-colors">
               Terms &amp; Conditions
             </Link>
-            <span className="hidden sm:inline">&middot;</span>
-            <AgencyCredit className="text-[#F6F1E4]/60" />
           </div>
         </div>
       </footer>
